@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
-import { Folder, Hand, StickyNote, Square, Type, Mail, Linkedin, Github, ArrowUpRight, X, BookOpen, Camera, PawPrint, Coffee, Code2, PenTool, PencilRuler, Users, FlaskConical, Network, Heart, Triangle, type LucideIcon } from "lucide-react";
+import { Folder, Hand, StickyNote, Square, Type, Mail, Linkedin, Github, ArrowUpRight, BookOpen, Camera, PawPrint, Coffee, Code2, PenTool, PencilRuler, Users, FlaskConical, Network, Heart, Triangle, type LucideIcon } from "lucide-react";
 import { MultiCursor } from "@/components/canvas/MultiCursor";
 import { DrawLayer } from "@/components/canvas/DrawLayer";
 import { Draggable } from "@/components/canvas/Draggable";
@@ -83,9 +83,7 @@ const NAV = [
 ];
 
 function Index() {
-  const [open, setOpen] = useState<number | null>(null);
   const [waves, setWaves] = useState(0);
-  const proj = open !== null ? PROJECTS[open] : undefined;
 
   return (
     <>
@@ -116,53 +114,33 @@ function Index() {
 
         {/* PROJECTS */}
         <Section id="projects" title="📁 Projects" tab="bg-sticky-orange">
-          <p className="mb-10 text-muted-foreground">Hover a folder to peek inside, click to open it.</p>
-          <ul className="grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
+          <ul className="grid gap-x-8 gap-y-12 md:grid-cols-2">
             {PROJECTS.map((p, i) => (
               <li key={p.title}>
-                <button onClick={() => setOpen(open === i ? null : i)} aria-expanded={open === i} aria-controls="project-detail" className="group block w-full text-left">
-                  <span className="relative block aspect-[4/3.2]">
-                    {/* back + tab */}
-                    <span aria-hidden="true" className="absolute left-0 top-0 h-6 w-2/5 rounded-t-lg bg-folder-tab" />
-                    <span aria-hidden="true" className="absolute inset-x-0 bottom-0 top-4 rounded-lg rounded-tl-none bg-folder-tab" />
-                    {/* peeking picture */}
-                    <img src={p.img} alt="" width={944} height={704} loading="lazy"
-                      className="absolute inset-x-4 top-7 h-3/5 w-[calc(100%-2rem)] rounded-md object-cover shadow-sticky transition-transform duration-300 group-hover:-translate-y-5 group-hover:-rotate-2 group-aria-expanded:-translate-y-5" />
-                    {/* front */}
-                    <span className="absolute inset-x-0 bottom-0 flex h-[55%] flex-col justify-end rounded-lg bg-folder p-3 shadow-sticky transition-transform duration-300 group-hover:skew-x-[-3deg] group-aria-expanded:ring-4 group-aria-expanded:ring-ring">
-                      <span className="flex items-baseline justify-between gap-2">
-                        <span className="font-bold text-ink">{p.title}</span>
-                        <span className="text-xs font-medium text-ink/70">{p.year}</span>
-                      </span>
-                      <span className="mt-1 line-clamp-2 text-xs text-ink/80">{p.summary}</span>
+                <Link to="/projects/$slug" params={{ slug: p.slug }} aria-label={`View ${p.title} case study`}
+                  className={`group relative block h-full pt-7 text-left transition-transform duration-300 hover:-translate-y-1 focus-visible:rotate-0 ${i % 2 ? "rotate-1" : "-rotate-1"}`}>
+                  <span className={`absolute left-0 top-0 flex h-8 items-center gap-2 rounded-t-lg px-4 text-xs font-bold text-ink ${p.color}`}>
+                    <Folder className="size-4" aria-hidden="true" />
+                    <span>0{i + 1} / {p.year}</span>
+                  </span>
+                  <span className={`relative flex h-full flex-col rounded-lg rounded-tl-none p-3 shadow-sticky sm:p-4 ${p.color}`}>
+                    <span className="block aspect-[4/3] overflow-hidden rounded-md bg-card">
+                      <img src={p.img} alt={`Project preview of ${p.title}`} width={944} height={704} loading="lazy"
+                        className="size-full object-cover transition-transform duration-300 group-hover:scale-[1.03]" />
+                    </span>
+                    <span className="flex items-center justify-between gap-4 pt-4">
+                      <span className="font-hand text-3xl font-bold text-ink">{p.title}</span>
+                      <ArrowUpRight className="size-5 shrink-0 text-ink transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden="true" />
+                    </span>
+                    <span className="mt-1 block text-sm text-ink/80">{p.summary}</span>
+                    <span className="mt-4 flex flex-wrap gap-2">
+                      {p.stack.map((s) => <span key={s} className="rounded-sm bg-card/70 px-2 py-1 text-xs font-semibold text-ink">{s}</span>)}
                     </span>
                   </span>
-                  <span className="mt-3 flex flex-wrap gap-1.5">
-                    {p.stack.map((s) => <span key={s} className="rounded-full bg-card px-2 py-0.5 text-[11px] font-semibold shadow-sticky">{s}</span>)}
-                  </span>
-                </button>
+                </Link>
               </li>
             ))}
           </ul>
-          <div id="project-detail" aria-live="polite">
-            {proj && (
-              <article className={`sticky-note mt-10 grid animate-pop gap-6 p-6 sm:p-8 md:grid-cols-[1.2fr_1fr] ${proj.color}`}>
-                <img src={proj.img} alt={`Preview of ${proj.title}`} width={944} height={704} className="w-full rounded-md object-cover shadow-sticky" />
-                <div>
-                  <div className="flex items-start justify-between gap-4">
-                    <h3 className="text-2xl font-bold">{proj.title}</h3>
-                    <button onClick={() => setOpen(null)} aria-label="Close project" className="grid h-9 w-9 place-items-center rounded-full bg-card"><X className="h-4 w-4" aria-hidden="true" /></button>
-                  </div>
-                  <p className="mt-2 text-sm font-medium">{proj.year}</p>
-                  <h4 className="mt-4 text-sm font-bold uppercase tracking-wide">Quick summary</h4>
-                  <p className="mt-1">{proj.summary}</p>
-                  <h4 className="mt-4 text-sm font-bold uppercase tracking-wide">What I used</h4>
-                  <ul className="mt-2 flex flex-wrap gap-2">{proj.stack.map((t) => <li key={t} className="rounded-full bg-card px-3 py-1 text-xs font-semibold">{t}</li>)}</ul>
-                  <Link to="/projects/$slug" params={{ slug: proj.slug }} className="mt-5 inline-flex items-center gap-1 rounded-full bg-ink px-4 py-2 font-semibold text-card">Open case study <ArrowUpRight className="h-4 w-4" aria-hidden="true" /></Link>
-                </div>
-              </article>
-            )}
-          </div>
         </Section>
 
         {/* ABOUT */}
