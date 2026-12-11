@@ -8,3 +8,6 @@
 > Commits you push to the connected branch sync back to Lovable and show up in
 > the editor, so keep the branch in a working state.
 <!-- LOVABLE:END -->
+
+- Keep prototype video embed URLs explicit in project data, separate from external prototype links, so case studies can render supported players without guessing link formats.
+- Reuse the desktop screenshot frame for both fidelity sections so website artifacts retain consistent landscape proportions.

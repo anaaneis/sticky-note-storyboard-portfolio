@@ -58,6 +58,27 @@ function Heading({ Icon, children }: { Icon: typeof Target; children: ReactNode 
   return <h3 className="mb-4 flex items-center gap-2 text-xl font-bold"><Icon className="h-5 w-5" aria-hidden="true" />{children}</h3>;
 }
 
+function DesktopShot({ label, img }: { label: string; img?: string | undefined }) {
+  return (
+    <figure>
+      <div className="overflow-hidden rounded-lg border-2 border-ink bg-ink p-2 shadow-sticky">
+        <div aria-hidden="true" className="mb-2 flex items-center gap-1.5 px-1 py-1">
+          <span className="size-2 rounded-full bg-sticky-pink" />
+          <span className="size-2 rounded-full bg-sticky-yellow" />
+          <span className="size-2 rounded-full bg-sticky-green" />
+          <span className="mx-auto h-2 w-1/2 rounded-sm bg-card/20" />
+        </div>
+        <div className="grid aspect-video place-items-center overflow-hidden rounded-sm bg-card">
+          {img ? <img src={img} alt={label} loading="lazy" className="size-full object-contain" /> : <span className="flex flex-col items-center gap-2 p-4 text-center text-muted-foreground"><ImagePlus className="size-6" aria-hidden="true" /><span className="font-hand text-xl">{label}</span><span className="text-xs">screenshot here</span></span>}
+        </div>
+      </div>
+      <div aria-hidden="true" className="mx-auto h-5 w-1/6 bg-ink" />
+      <div aria-hidden="true" className="mx-auto h-2 w-1/3 rounded-t-md bg-ink shadow-sticky" />
+      <figcaption className="mt-3 text-center text-sm font-medium text-muted-foreground">{label}</figcaption>
+    </figure>
+  );
+}
+
 function Chapter({ number, children }: { number: string; children: ReactNode }) {
   return <p className="mb-5 flex items-center gap-3 text-xs font-bold uppercase tracking-[0.2em] text-muted-foreground"><span className="rounded-full bg-ink px-3 py-1 text-card">{number}</span>{children}</p>;
 }
@@ -92,10 +113,9 @@ function CaseStudy() {
               <h1 className="mt-2 max-w-3xl text-4xl font-extrabold tracking-tight sm:text-6xl">{p.title}</h1>
               <p className="mt-4 max-w-2xl text-lg leading-relaxed text-muted-foreground">{p.summary}</p>
               <ul className="mt-5 flex flex-wrap gap-2" aria-label="Tools and methods used">{p.stack.map((s) => <li key={s} className="rounded-full bg-card px-3 py-1 text-xs font-semibold shadow-sticky">{s}</li>)}</ul>
-              {p.prototypeUrl && <a href={p.prototypeUrl} target="_blank" rel="noreferrer" className="mt-6 inline-flex items-center gap-2 rounded-full bg-primary px-5 py-2.5 font-semibold text-primary-foreground shadow-sticky transition-transform hover:-translate-y-0.5">Watch the final prototype <ArrowUpRight className="h-4 w-4" aria-hidden="true" /><span className="sr-only">(opens in new tab)</span></a>}
             </div>
-            <div className="relative mx-auto w-full max-w-xl rotate-1 rounded-xl bg-card p-3 pb-10 shadow-float">
-              <img src={p.img} alt={`Cover of ${p.title}`} width={944} height={704} className="aspect-[4/3] w-full rounded-md object-cover" />
+            <div className="relative mx-auto w-full max-w-xl rounded-lg bg-card p-3 pb-10 shadow-float">
+              {p.prototypeVideoUrl ? <iframe src={p.prototypeVideoUrl} title={`${p.title} — prototype video`} width={960} height={540} allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowFullScreen className="aspect-video h-auto w-full rounded-md border-0" /> : <img src={p.img} alt={`Cover of ${p.title}`} width={944} height={704} className="aspect-[4/3] w-full rounded-md object-cover" />}
               <p className="mt-3 text-center font-hand text-2xl">the final experience ✨</p>
               <span aria-hidden="true" className="absolute -top-3 left-1/2 h-6 w-24 -translate-x-1/2 -rotate-2 bg-sticky-blue/70" />
             </div>
@@ -209,9 +229,9 @@ function CaseStudy() {
             <Heading Icon={Lightbulb}>Crazy 8s</Heading>
             <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-8">{Array.from({ length: 8 }, (_, i) => <div key={i} className="grid aspect-square place-items-center rounded-md border-2 border-dashed border-ink/25 bg-card text-center"><span className="font-hand text-2xl">idea {i + 1}</span><span className="text-xs text-muted-foreground">sketch here</span></div>)}</div>
           </div>
-          <div className="mt-12 grid gap-10 lg:grid-cols-[1fr_1.2fr]">
+          <div className="mt-12 grid gap-10">
             <div><Heading Icon={Workflow}>The main user flow</Heading><ol className="flex flex-wrap items-center gap-3">{p.flow.map((step, i) => <li key={step} className="flex items-center gap-3"><span className={`px-4 py-3 font-semibold shadow-sticky ${i === 0 || i === p.flow.length - 1 ? "rounded-full bg-sticky-violet" : "rounded-md bg-card"}`}>{step}</span>{i < p.flow.length - 1 && <ArrowRight className="h-5 w-5 text-muted-foreground" aria-hidden="true" />}</li>)}</ol><div className="mt-6"><Shot label="Full user flow diagram" /></div></div>
-            <div><Heading Icon={Layers}>Mid-fidelity wireframes</Heading><div className="grid gap-5 sm:grid-cols-3">{p.midfi.map((shot) => <Shot key={shot.label} label={shot.label} img={shot.img} ratio="aspect-[9/16]" />)}</div></div>
+            <div><Heading Icon={Layers}>Mid-fidelity wireframes</Heading><div className="grid gap-8 md:grid-cols-2">{p.midfi.map((shot) => <DesktopShot key={shot.label} label={shot.label} img={shot.img} />)}</div></div>
           </div>
         </Section>
 
@@ -247,7 +267,7 @@ function CaseStudy() {
         <Section id="final-design" title="✨ 07 · Final design" tab="bg-sticky-pink">
           <Chapter number="07">The project in its full, polished glory</Chapter>
           <Heading Icon={Gamepad2}>High-fidelity prototype</Heading>
-          <div className="grid gap-8 sm:grid-cols-3">{p.hifi.map((shot) => <div key={shot.label} className="rounded-[2rem] bg-ink p-2 shadow-float"><div className="overflow-hidden rounded-[1.6rem]"><Shot label={shot.label} img={shot.img} ratio="aspect-[9/19]" /></div></div>)}</div>
+          <div className="grid gap-8 md:grid-cols-2">{p.hifi.map((shot) => <DesktopShot key={shot.label} label={shot.label} img={shot.img} />)}</div>
           {p.prototypeUrl ? <a href={p.prototypeUrl} target="_blank" rel="noreferrer" className="mt-8 inline-flex items-center gap-2 rounded-full bg-primary px-5 py-2.5 font-semibold text-primary-foreground shadow-sticky">Open the final prototype <ArrowUpRight className="h-4 w-4" aria-hidden="true" /><span className="sr-only">(opens in new tab)</span></a> : <div className="mt-8"><Shot label="Full final design or prototype preview" /></div>}
         </Section>
 

@@ -1,4 +1,6 @@
 # Roadmap
+- [ ] Replace Project One’s opening image with its playable prototype video and remove the opening watch button.
+- [ ] Use desktop frames for mid- and high-fidelity screens; verify desktop and mobile.
 - [x] Redesign the case study as a FigJam storyboard based on the Kafi Games example.
 - [x] Verify the new case study narrative, artifact slots, and navigation.
 - [x] Replace grouped research insights with blank post-its.

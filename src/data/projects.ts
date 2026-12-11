@@ -27,6 +27,7 @@ export type Project = {
   visualDirection: string;
   hifi: { label: string; img?: string }[];
   prototypeUrl?: string;
+  prototypeVideoUrl?: string;
   outcomeSummary: string;
   outcomes: string[];
   learnings: string[];
@@ -123,6 +124,7 @@ export const PROJECTS: Project[] = [
     visualDirection: "A moodboard helped us explore styles, colours and the overall gaming vibe. Kafi’s recognisable yellow stayed front and centre, paired with bold, energetic typography that feels at home in a gaming world without sacrificing readability.",
     hifi: [{ label: "Final home page" }, { label: "Monthly wrap-up" }, { label: "Challenge board" }],
     prototypeUrl: "https://youtu.be/3a602sVm-84",
+    prototypeVideoUrl: "https://www.youtube-nocookie.com/embed/3a602sVm-84",
     outcomeSummary: "The redesign became more than a fresh coat of paint. Clearer navigation, stronger visual hierarchy and the two engagement concepts made the platform feel more modern and approachable, while helping players discover content, connect with the brand and complete key actions.",
     outcomes: ["Clearer navigation and visual hierarchy", "A more modern, approachable platform", "New ways for players to engage with the community"],
     learnings: ["A visual refresh works harder when it carries the client’s values", "Community and empathy can be designed into the experience", "Fresh content matters as much as a strong first impression"],
