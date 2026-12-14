@@ -28,6 +28,7 @@ export type Project = {
   hifi: { label: string; img?: string }[];
   prototypeUrl?: string;
   prototypeVideoUrl?: string;
+  storyLayout?: "violetpath";
   outcomeSummary: string;
   outcomes: string[];
   learnings: string[];
@@ -129,7 +130,38 @@ export const PROJECTS: Project[] = [
     outcomes: ["Clearer navigation and visual hierarchy", "A more modern, approachable platform", "New ways for players to engage with the community"],
     learnings: ["A visual refresh works harder when it carries the client’s values", "Community and empathy can be designed into the experience", "Fresh content matters as much as a strong first impression"],
   },
-  { ...template, slug: "project-two", title: "Project Two", year: "2025", img: p2, summary: "A friendly wellness app designed mobile-first.", stack: ["Figma", "Tailwind"], color: "bg-sticky-pink" },
+  {
+    ...template, slug: "project-two", title: "VioletPath", year: "2026", img: p2,
+    summary: "What if navigation apps cared about women’s safety? A native iOS navigation concept that combines familiar maps with community-driven safety insights.",
+    stack: ["User research", "Native iOS", "Prototyping"], color: "bg-sticky-violet",
+    storyLayout: "violetpath", client: "VioletPath · Community-powered navigation",
+    intro: "For many women, going out isn’t just about choosing a restaurant or deciding what to wear. It’s about preparing. Sharing a live location. Sending a photo of who they’re meeting. Avoiding certain streets. Holding their keys a little tighter. Pretending to be on the phone. These aren’t quirks. They’re survival strategies.",
+    researchQuestion: "What if there was a Waze for women?",
+    researchMethods: [{ title: "Survey", description: "We surveyed 40 women to validate our original idea: helping women meet other women while traveling." }],
+    interviews: { count: "40 women surveyed", audience: "Women", summary: "We thought the biggest challenge was loneliness. Listening to women shifted the focus from travel to precaution." },
+    problem: "Women need a way to evaluate the safety of places before they arrive because they want to minimize risks and feel more confident when going out.",
+    hmw: "What if an app could help women avoid unsafe situations before they happen?",
+    personas: [{ name: "Beatriz", age: "28", job: "", quote: "She isn’t overly cautious. She is simply realistic.", goals: ["Feel safe when going out", "Evaluate places before arriving"], frustrations: ["Uncertainty about routes and poorly lit streets", "Stress that begins before a night out"] }],
+    journey: [
+      { stage: "Choose a destination", doing: "Searches for places and reviews", thinking: "Will I feel safe there?", feeling: "😐", opportunity: "Community-driven safety insights" },
+      { stage: "Check the route", doing: "Looks at streets and possible shortcuts", thinking: "Is that poorly lit shortcut worth the risk?", feeling: "😕", opportunity: "Safety alerts along the route" },
+      { stage: "Tell someone", doing: "Shares her location and where she is going", thinking: "Someone should know where I am", feeling: "😐", opportunity: "Native sharing with trusted contacts" },
+      { stage: "Head out", doing: "Travels while staying aware of her surroundings", thinking: "Will I feel safe getting there?", feeling: "😕", opportunity: "Real-time community knowledge" },
+    ],
+    flow: [], midfi: [], hifi: [],
+    solutionIntro: "Meet VioletPath: a native iOS navigation app built on Google Maps infrastructure, with a community intelligence layer focused entirely on women’s safety. Rather than replacing familiar behaviors, we designed around them.",
+    solutions: [
+      { title: "Community Safety Alerts", description: "Inspired by Waze, users can report temporary safety concerns. Instead of traffic reports, the map reflects real-time community knowledge about safety.", features: ["Danger and stalking", "Poorly lit streets and isolated areas", "Theft and aggression"] },
+      { title: "Safety Scores", description: "Structured reviews generate a community-driven Safety Score, helping women make more informed decisions about where to go.", features: ["Would you recommend this place to a woman visiting alone?", "Was the staff respectful and helpful?", "Did you witness or experience harassment, stalking, aggression, theft or drink spiking?"] },
+      { title: "Safety Badges", description: "Inspired by Uber’s badge system, quick community badges make places easier to assess, especially in stressful situations.", features: ["Dangerous", "Crowded", "Bright", "Dirty", "Harassment", "Respectful", "Dark", "Safe", "Clean"] },
+      { title: "Location Sharing", description: "Women already share their locations. We integrated with Apple’s Find My ecosystem so sharing with trusted contacts takes just a few taps and feels native.", features: ["Build on an existing habit", "Share with trusted contacts", "Keep the experience native and frictionless"] },
+    ],
+    visualDirection: "VioletPath was designed for calm. A simple palette of vintage lavender and soft pinkish white supports a quieter interface. Rounded buttons add psychological warmth and approachability while reducing cognitive load. Accessibility is a design principle, not an extra feature.",
+    prototypeUrl: "https://youtube.com/shorts/4vEm7tTtC-Q",
+    prototypeVideoUrl: "https://www.youtube-nocookie.com/embed/4vEm7tTtC-Q",
+    outcomeSummary: "Today VioletPath is designed for women. Tomorrow the same technology could support solo travelers, students, elderly people and more. Because arriving isn’t enough. Women deserve to arrive feeling safe.",
+    outcomes: [], learnings: [],
+  },
   { ...template, slug: "project-three", title: "Project Three", year: "2025", img: p3, summary: "A full brand identity for a small sustainable business.", stack: ["Figma", "Photography"], color: "bg-sticky-green" },
   { ...template, slug: "project-four", title: "Project Four", year: "2024", img: p4, summary: "Turning messy data into clear, accessible charts.", stack: ["React", "Node.js", "Git"], color: "bg-sticky-blue" },
 ];

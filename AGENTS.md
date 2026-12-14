@@ -11,3 +11,4 @@
 
 - Keep prototype video embed URLs explicit in project data, separate from external prototype links, so case studies can render supported players without guessing link formats.
 - Reuse the desktop screenshot frame for both fidelity sections so website artifacts retain consistent landscape proportions.
+- Select bespoke case-study layouts through project data; VioletPath renders only its documented story and uses phone-shaped artifacts because it is a native iOS concept.

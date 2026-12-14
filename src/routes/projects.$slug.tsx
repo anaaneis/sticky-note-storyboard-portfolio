@@ -10,6 +10,7 @@ import { DrawLayer } from "@/components/canvas/DrawLayer";
 import { Section } from "@/components/canvas/Section";
 import { Draggable } from "@/components/canvas/Draggable";
 import { TopBar } from "@/components/canvas/TopBar";
+import { VioletPathStudy } from "@/components/canvas/VioletPathStudy";
 import { PROJECTS } from "@/data/projects";
 
 export const Route = createFileRoute("/projects/$slug")({
@@ -105,6 +106,7 @@ function CaseStudy() {
           <span className="font-hand text-2xl text-cursor">case study {String(index + 1).padStart(2, "0")} / {String(PROJECTS.length).padStart(2, "0")}</span>
         </div>
 
+        {p.storyLayout === "violetpath" ? <VioletPathStudy project={p} /> : <>
         {/* Cover: one clear project snapshot before the process begins. */}
         <Section id="overview" title={`📁 ${p.client}`} tab={p.color}>
           <div className="grid items-center gap-10 lg:grid-cols-[1.15fr_1fr]">
@@ -279,6 +281,7 @@ function CaseStudy() {
           </div>
         </Section>
 
+        </>}
         <Link to="/projects/$slug" params={{ slug: next.slug }} className={`sticky-note group flex items-center justify-between gap-4 p-6 ${next.color}`}>
           <span><span className="font-hand text-2xl">Next folder</span><span className="block text-2xl font-bold">{next.title}</span></span>
           <ArrowRight className="h-6 w-6 transition-transform group-hover:translate-x-1" aria-hidden="true" />

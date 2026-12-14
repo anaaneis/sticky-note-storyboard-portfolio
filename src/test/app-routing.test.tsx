@@ -14,4 +14,12 @@ describe("App routing", () => {
 
     expect(matches.at(-1)?.routeId).not.toBe(rootRouteId);
   });
+
+  it.each(["project-one", "project-two"])("opens %s directly through the case-study route", (slug) => {
+    const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
+    const matches = router.matchRoutes(`/projects/${slug}`);
+
+    expect(matches.at(-1)?.routeId).toBe("/projects/$slug");
+    expect(matches.at(-1)?.params).toMatchObject({ slug });
+  });
 });

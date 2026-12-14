@@ -1,6 +1,9 @@
 # Roadmap
-- [ ] Replace Project One’s opening image with its playable prototype video and remove the opening watch button.
-- [ ] Use desktop frames for mid- and high-fidelity screens; verify desktop and mobile.
+- [x] Replace Project One’s opening image with its prototype video player and remove the opening watch button.
+- [x] Use desktop frames for mid- and high-fidelity screens; verify desktop and mobile.
+- [x] Populate Project Two from the uploaded case study, showing only its relevant sections.
+- [x] Verify Project Two’s case-study flow and layouts.
+- [ ] Verify visitor playback for both prototype videos — blocked because YouTube reports both supplied videos as private; the owner must make them public or unlisted.
 - [x] Redesign the case study as a FigJam storyboard based on the Kafi Games example.
 - [x] Verify the new case study narrative, artifact slots, and navigation.
 - [x] Replace grouped research insights with blank post-its.
