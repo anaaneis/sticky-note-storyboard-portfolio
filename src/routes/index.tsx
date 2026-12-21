@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
-import { Folder, Hand, StickyNote, Square, Type, Mail, Linkedin, Github, ArrowUpRight, BookOpen, Camera, PawPrint, Coffee, Code2, PenTool, PencilRuler, Users, FlaskConical, Network, Heart, Triangle, type LucideIcon } from "lucide-react";
+import { Folder, Hand, StickyNote, Square, Type, Mail, Linkedin, Github, ArrowUpRight, BookOpen, Camera, PawPrint, Coffee, PenTool, PencilRuler, Users, FlaskConical, Network, type LucideIcon } from "lucide-react";
 import { MultiCursor } from "@/components/canvas/MultiCursor";
 import { DrawLayer } from "@/components/canvas/DrawLayer";
 import { Draggable } from "@/components/canvas/Draggable";
@@ -25,30 +25,59 @@ export const Route = createFileRoute("/")({
 
 const NAME = "Ana Luisa Silva";
 
+type CustomToolMark = "framer" | "lovable";
+
+function ToolMark({ mark }: { mark: CustomToolMark }) {
+  if (mark === "framer") {
+    return (
+      <svg viewBox="0 0 24 24" className="h-12 w-12" aria-hidden="true">
+        <path d="M4 0h16v8h-8z" fill="#00c8ff" />
+        <path d="M4 8h8l8 8H4z" fill="#0099ff" />
+        <path d="M4 16h8v8z" fill="#0066ff" />
+      </svg>
+    );
+  }
+  return (
+    <svg viewBox="0 0 24 24" className="h-12 w-12" aria-hidden="true">
+      <defs>
+        <linearGradient id="lovable-heart" x1="4" y1="3" x2="20" y2="21" gradientUnits="userSpaceOnUse">
+          <stop stopColor="#ff4d6d" />
+          <stop offset="0.38" stopColor="#ff7a59" />
+          <stop offset="0.7" stopColor="#9b5de5" />
+          <stop offset="1" stopColor="#00bbf9" />
+        </linearGradient>
+      </defs>
+      <path d="M12 21S2.7 15.6 2.7 8.9C2.7 5.8 4.8 4 7.3 4c2 0 3.7 1.2 4.7 3 1-1.8 2.7-3 4.7-3 2.5 0 4.6 1.8 4.6 4.9C21.3 15.6 12 21 12 21Z" fill="url(#lovable-heart)" />
+    </svg>
+  );
+}
+
+const DEVICON = "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons";
+
 const TOOL_GROUPS: {
   group: string;
   tab: string;
-  items: { name: string; note: string; slug?: string; Icon?: LucideIcon; c: string }[];
+  items: { name: string; note: string; logo?: string; mark?: CustomToolMark; Icon?: LucideIcon; c: string }[];
 }[] = [
   {
     group: "CODE",
     tab: "bg-sticky-blue",
     items: [
-      { name: "React", slug: "react", note: "Front-end", c: "bg-sticky-blue" },
-      { name: "HTML", slug: "html5", note: "Markup", c: "bg-sticky-orange" },
-      { name: "CSS", slug: "css", note: "Styling", c: "bg-sticky-orange" },
-      { name: "JavaScript", slug: "javascript", note: "Language", c: "bg-sticky-yellow" },
-      { name: "Tailwind", slug: "tailwindcss", note: "Styling", c: "bg-sticky-green" },
-      { name: "Git", slug: "git", note: "Versioning", c: "bg-sticky-pink" },
-      { name: "VS Code", Icon: Code2, note: "Editor", c: "bg-sticky-violet" },
+      { name: "React", logo: `${DEVICON}/react/react-original.svg`, note: "Front-end", c: "bg-sticky-blue" },
+      { name: "HTML", logo: `${DEVICON}/html5/html5-original.svg`, note: "Markup", c: "bg-sticky-orange" },
+      { name: "CSS", logo: `${DEVICON}/css3/css3-original.svg`, note: "Styling", c: "bg-sticky-orange" },
+      { name: "JavaScript", logo: `${DEVICON}/javascript/javascript-original.svg`, note: "Language", c: "bg-sticky-yellow" },
+      { name: "Tailwind", logo: `${DEVICON}/tailwindcss/tailwindcss-original.svg`, note: "Styling", c: "bg-sticky-green" },
+      { name: "Git", logo: `${DEVICON}/git/git-original.svg`, note: "Versioning", c: "bg-sticky-pink" },
+      { name: "VS Code", logo: `${DEVICON}/vscode/vscode-original.svg`, note: "Editor", c: "bg-sticky-violet" },
     ],
   },
   {
     group: "DESIGN",
     tab: "bg-sticky-pink",
     items: [
-      { name: "Figma", slug: "figma", note: "Design tool", c: "bg-sticky-pink" },
-      { name: "Framer", slug: "framer", note: "Design & build", c: "bg-sticky-violet" },
+      { name: "Figma", logo: `${DEVICON}/figma/figma-original.svg`, note: "Design tool", c: "bg-sticky-pink" },
+      { name: "Framer", mark: "framer", note: "Design & build", c: "bg-sticky-violet" },
       { name: "Prototyping", Icon: PenTool, note: "Click & flow", c: "bg-sticky-yellow" },
       { name: "Wireframing", Icon: PencilRuler, note: "Low-fi first", c: "bg-sticky-blue" },
       { name: "User research & personas", Icon: Users, note: "Understand people", c: "bg-sticky-green" },
@@ -60,9 +89,9 @@ const TOOL_GROUPS: {
     group: "AI tools",
     tab: "bg-sticky-green",
     items: [
-      { name: "Claude", slug: "claude", note: "AI assistant", c: "bg-sticky-yellow" },
-      { name: "Lovable", Icon: Heart, note: "App building", c: "bg-sticky-pink" },
-      { name: "v0 by Vercel", Icon: Triangle, note: "AI UI generation", c: "bg-sticky-blue" },
+      { name: "Claude", logo: "https://cdn.simpleicons.org/claude/D97757", note: "AI assistant", c: "bg-sticky-yellow" },
+      { name: "Lovable", mark: "lovable", note: "App building", c: "bg-sticky-pink" },
+      { name: "v0 by Vercel", logo: "https://cdn.simpleicons.org/v0/000000", note: "AI UI generation", c: "bg-sticky-blue" },
     ],
   },
 ];
@@ -225,11 +254,13 @@ function Index() {
                   {g.items.map((t, i) => (
                     <li key={t.name}>
                       <Draggable label={t.name} rotate={((i * 29) % 5) - 2} className={`${t.c} flex h-full flex-col items-center gap-2 p-4 text-center`}>
-                        <span className="grid h-14 w-14 place-items-center rounded-2xl bg-card shadow-sticky">
-                          {t.slug ? (
-                            <img src={`https://cdn.simpleicons.org/${t.slug}`} alt="" width={32} height={32} loading="lazy" draggable={false} className="h-8 w-8" />
+                        <span className="grid h-14 w-14 place-items-center">
+                          {t.logo ? (
+                            <img src={t.logo} alt="" width={48} height={48} loading="lazy" draggable={false} className="h-12 w-12 object-contain" />
+                          ) : t.mark ? (
+                            <ToolMark mark={t.mark} />
                           ) : (
-                            t.Icon && <t.Icon className="h-7 w-7" aria-hidden="true" />
+                            t.Icon && <t.Icon className="h-9 w-9" strokeWidth={1.8} aria-hidden="true" />
                           )}
                         </span>
                         <span className="text-sm font-bold leading-tight">{t.name}</span>
