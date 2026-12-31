@@ -28,7 +28,7 @@ export type Project = {
   hifi: { label: string; img?: string }[];
   prototypeUrl?: string;
   prototypeVideoUrl?: string;
-  storyLayout?: "violetpath";
+  storyLayout?: "violetpath" | "worksbudget";
   outcomeSummary: string;
   outcomes: string[];
   learnings: string[];
@@ -162,6 +162,25 @@ export const PROJECTS: Project[] = [
     outcomeSummary: "Today VioletPath is designed for women. Tomorrow the same technology could support solo travelers, students, elderly people and more. Because arriving isn’t enough. Women deserve to arrive feeling safe.",
     outcomes: [], learnings: [],
   },
-  { ...template, slug: "project-three", title: "Project Three", year: "2025", img: p3, summary: "A full brand identity for a small sustainable business.", stack: ["Figma", "Photography"], color: "bg-sticky-green" },
+  {
+    ...template, slug: "project-three", title: "Works Budget", year: "MVP concept", img: p3,
+    summary: "Renovating homes, not bank accounts. A guided construction and renovation budgeting experience designed for Caixa Mágica.",
+    stack: ["User research", "UX/UI design", "MVP design"], color: "bg-sticky-green",
+    storyLayout: "worksbudget", client: "Caixa Mágica",
+    intro: "Renovating a home is exciting. Managing the budget? That’s where the fun usually starts to disappear. Between choosing materials, comparing contractors, estimating costs and trying to keep unexpected expenses under control, planning a construction or renovation project can quickly turn into a project of its own.",
+    problem: "Renovation information is scattered across different sources, conversations and estimates. Keeping track of everything can become confusing, making it difficult to understand the bigger picture or feel confident about decisions.",
+    hmw: "How might we help people estimate and organise their construction or renovation budgets while making the decision-making process clearer, more accessible and less stressful?",
+    researchQuestion: "Who are we actually designing for?",
+    researchMethods: [{ title: "Survey", description: "Exploring people’s renovation experiences, expectations, behaviours and concerns." }],
+    personas: [], journey: [], flow: [],
+    ideation: "Crazy 8s helped explore possible functionalities and solutions. MoSCoW prioritisation then separated what was essential for the MVP from what could wait.",
+    midfi: [{ label: "Renovation questionnaire · mid-fidelity" }, { label: "Budget summary · mid-fidelity" }],
+    solutionIntro: "A guided questionnaire breaks the renovation into smaller, manageable steps. Visual material selection, measurement tips and transparent cost breakdowns support different levels of knowledge and experience.",
+    solutions: [],
+    visualDirection: "Works Budget needed to feel clear, approachable and practical. A neutral foundation establishes hierarchy, while Cerulean and Mint Leaf give the interface personality. Colour also serves a practical purpose: helping users distinguish information and feedback.",
+    hifi: [{ label: "Works Budget · final screen 01" }, { label: "Works Budget · final screen 02" }, { label: "Works Budget · final screen 03" }, { label: "Works Budget · final screen 04" }],
+    outcomeSummary: "Although the product hasn’t been launched, the project established a clear foundation for future validation. The goal was to make renovation budgeting simpler, more visual and more transparent, helping people feel confident before taking their first step.",
+    outcomes: [], learnings: [],
+  },
   { ...template, slug: "project-four", title: "Project Four", year: "2024", img: p4, summary: "Turning messy data into clear, accessible charts.", stack: ["React", "Node.js", "Git"], color: "bg-sticky-blue" },
 ];

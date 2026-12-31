@@ -1,4 +1,6 @@
 # Roadmap
+- [ ] Tailor Project Three to the Works Budget story and verify desktop and mobile.
+- [ ] Replace Works Budget screenshot spaces and provisional folder image with the original images — waiting for the image files referenced by the uploaded HTML.
 - [x] Replace Project One’s opening image with its prototype video player and remove the opening watch button.
 - [x] Use desktop frames for mid- and high-fidelity screens; verify desktop and mobile.
 - [x] Populate Project Two from the uploaded case study, showing only its relevant sections.
