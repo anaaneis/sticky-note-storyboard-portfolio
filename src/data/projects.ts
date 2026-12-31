@@ -1,6 +1,6 @@
 import p1 from "@/assets/project-1.jpg";
 import p2 from "@/assets/project-2.jpg";
-import p3 from "@/assets/project-3.jpg";
+import worksCover from "@/assets/works-budget/page-01-0.asset.json";
 import p4 from "@/assets/project-4.jpg";
 
 /** Add real screenshots by importing images and setting the relevant `img` fields. */
@@ -163,7 +163,7 @@ export const PROJECTS: Project[] = [
     outcomes: [], learnings: [],
   },
   {
-    ...template, slug: "project-three", title: "Works Budget", year: "MVP concept", img: p3,
+    ...template, slug: "project-three", title: "Works Budget", year: "MVP concept", img: worksCover.url,
     summary: "Renovating homes, not bank accounts. A guided construction and renovation budgeting experience designed for Caixa Mágica.",
     stack: ["User research", "UX/UI design", "MVP design"], color: "bg-sticky-green",
     storyLayout: "worksbudget", client: "Caixa Mágica",
