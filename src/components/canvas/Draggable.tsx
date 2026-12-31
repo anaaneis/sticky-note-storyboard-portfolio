@@ -2,7 +2,7 @@ import { useEffect, useRef, useState, type ReactNode, type KeyboardEvent, type P
 import { cn } from "@/lib/utils";
 
 /** Sticky that can be dragged with mouse/touch, or moved with arrow keys when focused. */
-export function Draggable({ children, className, label, rotate = 0 }: { children: ReactNode; className?: string; label: string; rotate?: number }) {
+export function Draggable({ children, className, label, rotate = 0, appearance = "sticky" }: { children: ReactNode; className?: string; label: string; rotate?: number; appearance?: "sticky" | "plain" }) {
   const [pos, setPos] = useState({ x: 0, y: 0 });
   const [dragging, setDragging] = useState(false);
   const start = useRef({ x: 0, y: 0, px: 0, py: 0 });
@@ -40,13 +40,13 @@ export function Draggable({ children, className, label, rotate = 0 }: { children
       data-drag
       tabIndex={0}
       role="group"
-      aria-roledescription="draggable sticky note"
+      aria-roledescription={appearance === "sticky" ? "draggable sticky note" : "draggable tool"}
       aria-label={`${label}. Use arrow keys to move.`}
       onPointerDown={down}
       onPointerMove={move}
       onPointerUp={() => setDragging(false)}
       onKeyDown={key}
-      className={cn("sticky-note relative touch-none select-none cursor-grab transition-[box-shadow,transform] duration-300", dragging && "duration-0 cursor-grabbing shadow-float z-20", className)}
+      className={cn("relative touch-none select-none cursor-grab transition-[box-shadow,transform] duration-300", appearance === "sticky" && "sticky-note", dragging && "duration-0 cursor-grabbing z-20", dragging && appearance === "sticky" && "shadow-float", className)}
       style={{ transform: `translate(${pos.x}px, ${pos.y}px) rotate(${dragging ? 0 : rotate}deg)` }}
     >
       {children}

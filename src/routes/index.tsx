@@ -245,7 +245,7 @@ function Index() {
 
         {/* TECH — affinity diagram */}
         <Section id="tech" title="🧰 Tools & technologies" tab="bg-sticky-blue">
-          <p className="mb-10 text-muted-foreground">An affinity diagram of my tools — big groups on the board, and every note can be dragged around.</p>
+          <p className="mb-10 text-muted-foreground">My tools, grouped on the board — each icon can be dragged around.</p>
           <div className="grid gap-12 lg:grid-cols-3">
             {TOOL_GROUPS.map((g, gi) => (
               <div key={g.group} className="section-frame relative p-4 pt-10 sm:p-5">
@@ -253,7 +253,7 @@ function Index() {
                 <ul className="grid gap-4 sm:grid-cols-2">
                   {g.items.map((t, i) => (
                     <li key={t.name}>
-                      <Draggable label={t.name} rotate={((i * 29) % 5) - 2} className={`${t.c} flex h-full flex-col items-center gap-2 p-4 text-center`}>
+                      <Draggable label={t.name} appearance="plain" rotate={((i * 29) % 5) - 2} className="flex h-full flex-col items-center gap-2 p-4 text-center">
                         <span className="grid h-14 w-14 place-items-center">
                           {t.logo ? (
                             <img src={t.logo} alt="" width={48} height={48} loading="lazy" draggable={false} className="h-12 w-12 object-contain" />
@@ -264,7 +264,6 @@ function Index() {
                           )}
                         </span>
                         <span className="text-sm font-bold leading-tight">{t.name}</span>
-                        <span className="-mt-1.5 text-[11px] text-ink/70">{t.note}</span>
                       </Draggable>
                     </li>
                   ))}
